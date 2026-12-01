@@ -11,7 +11,7 @@ class InstagramService
     /**
      * Cache key prefix for Instagram reels
      */
-    const CACHE_KEY_PREFIX = 'instagram_showcase_reels_';
+    const CACHE_KEY_PREFIX = 'instagram_showcase_reels_v2_';
 
     /**
      * Get effective Instagram configuration from Database (GlobalSetting) with .env fallback.
@@ -86,9 +86,14 @@ class InstagramService
                             continue; // Skip non-reel / photo posts
                         }
 
-                        $imageUrl = !empty($item['thumbnail_url']) 
-                            ? $item['thumbnail_url'] 
-                            : ($item['media_url'] ?? asset('assets/images/home/social-' . (($index % 5) + 1) . '.png'));
+                        $fallbackImg = asset('assets/images/home/social-' . (($index % 5) + 1) . '.png');
+                        $imageUrl = !empty($item['thumbnail_url'])
+                            ? $item['thumbnail_url']
+                            : $fallbackImg;
+
+                        $videoUrl = (!empty($item['media_url']) && ($mediaType === 'VIDEO' || $mediaProductType === 'REELS'))
+                            ? $item['media_url']
+                            : null;
 
                         $caption = trim($item['caption'] ?? '');
                         $shortTitle = !empty($caption)
@@ -99,6 +104,7 @@ class InstagramService
                             'id'         => $item['id'] ?? ('ig-reel-' . $index),
                             'theme'      => $shortTitle,
                             'image'      => $imageUrl,
+                            'video'      => $videoUrl,
                             'alt'        => !empty($caption) ? \Illuminate\Support\Str::limit($caption, 80, '...') : 'Geni Menu Instagram Reel',
                             'url'        => $permalink ?: 'https://www.instagram.com/genimenu/',
                             'media_type' => 'VIDEO',
@@ -220,39 +226,49 @@ class InstagramService
 
         return [
             [
-                'id'    => 'card-1',
-                'theme' => 'Chef Experience',
-                'image' => asset('assets/images/home/social-1.png'),
-                'alt'   => 'Chef Experience – Geni Menu',
-                'url'   => $profileUrl,
+                'id'      => 'card-1',
+                'theme'   => 'Chef Experience',
+                'image'   => asset('assets/images/home/social-1.png'),
+                'video'   => null,
+                'alt'     => 'Chef Experience – Geni Menu',
+                'url'     => $profileUrl,
+                'is_reel' => false,
             ],
             [
-                'id'    => 'card-2',
-                'theme' => 'Digital Menu Experience',
-                'image' => asset('assets/images/home/social-2.png'),
-                'alt'   => 'Digital Menu Experience – Geni Menu',
-                'url'   => $profileUrl,
+                'id'      => 'card-2',
+                'theme'   => 'Digital Menu Experience',
+                'image'   => asset('assets/images/home/social-2.png'),
+                'video'   => null,
+                'alt'     => 'Digital Menu Experience – Geni Menu',
+                'url'     => $profileUrl,
+                'is_reel' => false,
             ],
             [
-                'id'    => 'card-3',
-                'theme' => 'QR Menu Experience',
-                'image' => asset('assets/images/home/social-3.png'),
-                'alt'   => 'QR Menu Experience – Geni Menu',
-                'url'   => $profileUrl,
+                'id'      => 'card-3',
+                'theme'   => 'QR Menu Experience',
+                'image'   => asset('assets/images/home/social-3.png'),
+                'video'   => null,
+                'alt'     => 'QR Menu Experience – Geni Menu',
+                'url'     => $profileUrl,
+                'is_reel' => false,
             ],
             [
-                'id'    => 'card-4',
-                'theme' => 'Café Experience',
-                'image' => asset('assets/images/home/social-4.png'),
-                'alt'   => 'Café Experience – Geni Menu',
-                'url'   => $profileUrl,
+                'id'      => 'card-4',
+                'theme'   => 'Café Experience',
+                'image'   => asset('assets/images/home/social-4.png'),
+                'video'   => null,
+                'alt'     => 'Café Experience – Geni Menu',
+                'url'     => $profileUrl,
+                'is_reel' => false,
             ],
             [
-                'id'    => 'card-5',
-                'theme' => 'Dining Experience',
-                'image' => asset('assets/images/home/social-5.png'),
-                'alt'   => 'Dining Experience – Geni Menu',
-                'url'   => $profileUrl,
+                'id'      => 'card-5',
+                'theme'   => 'Dining Experience',
+                'image'   => asset('assets/images/home/social-5.png'),
+                'video'   => null,
+                'alt'     => 'Dining Experience – Geni Menu',
+                'url'     => $profileUrl,
+                'is_reel' => false,
             ],
         ];
     }

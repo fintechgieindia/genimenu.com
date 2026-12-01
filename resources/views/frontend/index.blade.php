@@ -2739,7 +2739,7 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
   transform: scale(1.1);
 }
 
-/* 5-Card Gallery Grid */
+/* 5-Card Portrait Reels Video Gallery Grid */
 .geni-social-gallery {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -2751,12 +2751,12 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
 
 .geni-social-card {
   position: relative;
-  border-radius: 18px;
+  border-radius: 20px;
   overflow: hidden;
-  background: #FFFFFF;
-  border: 1px solid rgba(197, 139, 80, 0.22);
-  box-shadow: 0 8px 24px rgba(50, 24, 15, 0.06);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #1B0D08;
+  border: 1px solid rgba(197, 139, 80, 0.28);
+  box-shadow: 0 12px 30px rgba(50, 24, 15, 0.12);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease, box-shadow 0.32s ease;
   display: flex;
   text-decoration: none;
   cursor: pointer;
@@ -2765,29 +2765,206 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
 .geni-social-card:hover {
   transform: translateY(-6px);
   border-color: #C58B50;
-  box-shadow: 0 16px 36px rgba(50, 24, 15, 0.14);
+  box-shadow: 0 20px 42px rgba(39, 19, 13, 0.22);
 }
 
-/* Subtle Instagram Hover Overlay on each card */
+.geni-social-img-wrap {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  position: relative;
+  background: #1B0D08;
+}
+
+.geni-social-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+  background: #1B0D08;
+}
+
+.geni-social-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.geni-social-img.is-animated-portrait {
+  animation: geniPortraitKenBurns 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes geniPortraitKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(0, -1.5%, 0);
+  }
+}
+
+.geni-social-card:hover .geni-social-img:not(.is-animated-portrait) {
+  transform: scale(1.04);
+}
+
+/* Top Reel Badges & Sound Toggle */
+.geni-reel-top-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.geni-reel-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(24, 11, 6, 0.62);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(242, 197, 141, 0.32);
+  color: #FFF8F0;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.geni-reel-live-pill .live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F2C58D;
+  box-shadow: 0 0 0 0 rgba(242, 197, 141, 0.7);
+  animation: geniReelPulse 1.8s infinite;
+}
+
+@keyframes geniReelPulse {
+  0% { box-shadow: 0 0 0 0 rgba(242, 197, 141, 0.65); }
+  70% { box-shadow: 0 0 0 6px rgba(242, 197, 141, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 197, 141, 0); }
+}
+
+.geni-reel-badge {
+  background: rgba(24, 11, 6, 0.65);
+  backdrop-filter: blur(6px);
+  color: #F2C58D;
+  border: 1px solid rgba(242, 197, 141, 0.32);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.geni-reel-sound-btn {
+  pointer-events: auto;
+  background: rgba(24, 11, 6, 0.68);
+  backdrop-filter: blur(6px);
+  color: #FFF8F0;
+  border: 1px solid rgba(242, 197, 141, 0.35);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.geni-reel-sound-btn:hover {
+  background: rgba(197, 139, 80, 0.92);
+  color: #27130D;
+  transform: scale(1.08);
+}
+
+/* Bottom Gradient Scrim & Caption Bar */
+.geni-reel-bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 44px 14px 14px;
+  background: linear-gradient(to top, rgba(18, 8, 4, 0.9) 0%, rgba(18, 8, 4, 0.45) 55%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.geni-reel-caption {
+  color: #FFF8F0;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.geni-reel-ig-chip {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 248, 240, 0.14);
+  border: 1px solid rgba(242, 197, 141, 0.35);
+  color: #F2C58D;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.geni-social-card:hover .geni-reel-ig-chip {
+  background: #F2C58D;
+  color: #27130D;
+  transform: scale(1.08);
+}
+
+/* Subtle Hover Play Icon for static fallback cards only */
 .geni-social-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(39, 19, 13, 0.38);
+  background: rgba(39, 19, 13, 0.24);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   transition: opacity 0.28s ease;
-  backdrop-filter: blur(1.5px);
   z-index: 2;
 }
 
 .geni-social-overlay i {
-  font-size: 32px;
+  font-size: 36px;
   color: #FFF8F0;
-  transform: scale(0.8);
+  transform: scale(0.82);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
 }
 
 .geni-social-card:hover .geni-social-overlay {
@@ -2796,26 +2973,6 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
 
 .geni-social-card:hover .geni-social-overlay i {
   transform: scale(1);
-}
-
-.geni-social-img-wrap {
-  width: 100%;
-  aspect-ratio: 184 / 201;
-  overflow: hidden;
-  position: relative;
-  background: #FAF4ED;
-}
-
-.geni-social-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-
-.geni-social-card:hover .geni-social-img {
-  transform: scale(1.05);
 }
 
 @media (max-width: 991px) {
@@ -2839,8 +2996,8 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
     display: none;
   }
   .geni-social-card {
-    flex: 0 0 240px;
-    min-width: 240px;
+    flex: 0 0 215px;
+    min-width: 215px;
     scroll-snap-align: start;
   }
 }
@@ -3955,28 +4112,75 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
     </div>
 
-    <!-- 5-Card Horizontal Reels Gallery (Clickable to Watch Reel on Instagram) -->
+    <!-- 5-Card Portrait Reels Video Gallery (Auto-playing Reels + Clickable to Instagram) -->
     <div class="geni-social-gallery">
       @foreach ($geni_social_cards as $card)
+        @php
+          $hasVideo = !empty($card['video']);
+        @endphp
         <a href="{{ $card['url'] }}"
            target="_blank"
            rel="noopener noreferrer"
-           class="geni-social-card"
+           class="geni-social-card {{ $hasVideo ? 'is-video-card' : 'is-portrait-fallback' }}"
            title="Watch Reel on Instagram – {{ $card['theme'] }}"
            aria-label="Watch Reel on Instagram – {{ $card['theme'] }}">
-          <div class="geni-social-img-wrap" style="position: relative;">
-            <img src="{{ $card['image'] }}" alt="{{ $card['alt'] }}" class="geni-social-img" loading="lazy" referrerpolicy="no-referrer">
+          <div class="geni-social-img-wrap">
+            <!-- Poster / Fallback Image -->
+            <img src="{{ $card['image'] }}"
+                 alt="{{ $card['alt'] }}"
+                 class="geni-social-img {{ $hasVideo ? '' : 'is-animated-portrait' }}"
+                 loading="lazy"
+                 referrerpolicy="no-referrer">
 
-            <!-- Reel Corner Indicator Badge -->
-            <div class="geni-reel-badge" style="position: absolute; top: 12px; right: 12px; z-index: 2; background: rgba(39,19,13,0.65); backdrop-filter: blur(4px); color: #F2C58D; border: 1px solid rgba(242,197,141,0.3); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;" title="Instagram Reel">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h16V5H4zm6 3.5l6 3.5-6 3.5v-7z"/>
-              </svg>
+            @if ($hasVideo)
+              <!-- Auto-playing Portrait Reel Video -->
+              <video class="geni-social-video"
+                     autoplay
+                     muted
+                     loop
+                     playsinline
+                     preload="auto"
+                     poster="{{ $card['image'] }}"
+                     disablepictureinpicture
+                     onerror="this.style.display='none';">
+                <source src="{{ $card['video'] }}" type="video/mp4" onerror="this.parentElement.style.display='none';">
+              </video>
+            @else
+              <!-- Hover Play Indicator for static fallback cards -->
+              <div class="geni-social-overlay" aria-hidden="true">
+                <i class="bi bi-play-circle-fill"></i>
+              </div>
+            @endif
+
+            <!-- Top Controls: Reel Indicator & Mute/Unmute Toggle -->
+            <div class="geni-reel-top-bar">
+              @if ($hasVideo)
+                <span class="geni-reel-live-pill">
+                  <span class="live-dot"></span>
+                  <span>Reel</span>
+                </span>
+                <button type="button"
+                        class="geni-reel-sound-btn"
+                        onclick="toggleGeniReelSound(event, this)"
+                        aria-label="Toggle video sound"
+                        title="Mute / Unmute">
+                  <i class="bi bi-volume-mute-fill"></i>
+                </button>
+              @else
+                <div class="geni-reel-badge" title="Instagram Reel">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h16V5H4zm6 3.5l6 3.5-6 3.5v-7z"/>
+                  </svg>
+                </div>
+              @endif
             </div>
 
-            <!-- Subtle Instagram Play Overlay Icon -->
-            <div class="geni-social-overlay" aria-hidden="true">
-              <i class="bi bi-play-circle-fill" style="font-size: 2.2rem; color: #FFF8F0;"></i>
+            <!-- Bottom Portrait Gradient & Caption -->
+            <div class="geni-reel-bottom-bar">
+              <span class="geni-reel-caption">{{ $card['theme'] }}</span>
+              <span class="geni-reel-ig-chip" aria-hidden="true">
+                <i class="bi bi-instagram"></i>
+              </span>
             </div>
           </div>
         </a>
@@ -4108,6 +4312,79 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!item) return;
     item.classList.toggle('is-open');
   }
+
+  function toggleGeniReelSound(event, button) {
+    event.preventDefault();
+    event.stopPropagation();
+    var card = button.closest('.geni-social-card');
+    if (!card) return;
+    var video = card.querySelector('.geni-social-video');
+    if (!video) return;
+
+    var willUnmute = video.muted;
+    // Mute all other reel videos before unmuting this one
+    if (willUnmute) {
+      document.querySelectorAll('.geni-social-video').forEach(function (v) {
+        if (v !== video) {
+          v.muted = true;
+          var otherBtn = v.closest('.geni-social-card')?.querySelector('.geni-reel-sound-btn i');
+          if (otherBtn) otherBtn.className = 'bi bi-volume-mute-fill';
+        }
+      });
+    }
+
+    video.muted = !willUnmute;
+    if (video.paused) {
+      video.play().catch(function () {});
+    }
+    var icon = button.querySelector('i');
+    if (icon) {
+      icon.className = video.muted ? 'bi bi-volume-mute-fill' : 'bi bi-volume-up-fill';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var reelVideos = document.querySelectorAll('.geni-social-video');
+    if (!reelVideos.length) return;
+
+    function tryPlayVideo(video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      var p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {});
+      }
+    }
+
+    reelVideos.forEach(function (video) {
+      tryPlayVideo(video);
+      video.addEventListener('canplay', function () {
+        if (video.paused) tryPlayVideo(video);
+      }, { once: true });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var video = entry.target;
+          if (entry.isIntersecting) {
+            if (video.paused) {
+              video.play().catch(function () {
+                tryPlayVideo(video);
+              });
+            }
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+
+      reelVideos.forEach(function (video) {
+        observer.observe(video);
+      });
+    }
+  });
 </script>
 
 @endsection
