@@ -2822,40 +2822,8 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
   z-index: 4;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   pointer-events: none;
-}
-
-.geni-reel-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(24, 11, 6, 0.62);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(242, 197, 141, 0.32);
-  color: #FFF8F0;
-  font-family: 'Glacial Indifference', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.geni-reel-live-pill .live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #F2C58D;
-  box-shadow: 0 0 0 0 rgba(242, 197, 141, 0.7);
-  animation: geniReelPulse 1.8s infinite;
-}
-
-@keyframes geniReelPulse {
-  0% { box-shadow: 0 0 0 0 rgba(242, 197, 141, 0.65); }
-  70% { box-shadow: 0 0 0 6px rgba(242, 197, 141, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(242, 197, 141, 0); }
 }
 
 .geni-reel-badge {
@@ -4152,13 +4120,9 @@ document.addEventListener('DOMContentLoaded', function () {
               </div>
             @endif
 
-            <!-- Top Controls: Reel Indicator & Mute/Unmute Toggle -->
+            <!-- Top Controls: Mute/Unmute Toggle or Reel Badge -->
             <div class="geni-reel-top-bar">
               @if ($hasVideo)
-                <span class="geni-reel-live-pill">
-                  <span class="live-dot"></span>
-                  <span>Reel</span>
-                </span>
                 <button type="button"
                         class="geni-reel-sound-btn"
                         onclick="toggleGeniReelSound(event, this)"
