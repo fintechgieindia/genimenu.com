@@ -7,12 +7,19 @@ export default defineConfig({
         laravel({
             input: [
                 "resources/css/app.css",
-                "resources/js/app.js",
                 "resources/js/app.js", // your normal livewire/ui stuff
                 "resources/js/pos-app.js", // POS entry
+                "resources/css/geni-animation.css",
+                "resources/js/animations/scroll-controller.js",
+                "resources/css/dining-experience.css",
+                "resources/js/animations/dining-experience.js",
             ],
             refresh: true,
         }),
         vue(),
     ],
+    build: {
+        assetsDir: "bundles",
+        emptyOutDir: false,
+    },
 });

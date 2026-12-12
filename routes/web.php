@@ -93,6 +93,7 @@ if (!function_exists('module_enabled') || !module_enabled('Subdomain')) {
     Route::get('/change-locale/{locale}', [HomeController::class, 'changeLocale'])->name('change.locale');
 }
 	Route::get('/', [HomeController::class, 'landing'])->name('home')->middleware(DisableFrontend::class);
+	Route::get('/experience', [HomeController::class, 'experience'])->name('experience');
 	Route::get('/privacy-and-policy', [HomeController::class, 'privacyPolicy'])->name('privacy-and-policy');
     Route::get('/how-it-works', [HomeController::class, 'howItWorks'])->name('how-it-works');
     Route::get('/faq-help', [HomeController::class, 'faqHelp'])->name('faq-help');

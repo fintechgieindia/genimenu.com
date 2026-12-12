@@ -111,6 +111,17 @@ class HomeController extends Controller
         return view('frontend.index', compact('packages', 'AllModulesWithFeature', 'trialPackage', 'monthlyPackages', 'annualPackages', 'lifetimePackages'));
     }
 
+    public function experience()
+    {
+        $meta = [
+            'title' => 'Interactive Dining Experience | Geni Menu — Live Customer Journey',
+            'description' => 'Scroll through a live animated restaurant dining journey with Geni Menu: walk in, get welcomed, take a seat, scan the QR menu, order, watch the kitchen KOT, get served, and pay seamlessly.',
+        ];
+        $disableAutoPopup = true;
+
+        return view('frontend.experience', compact('meta', 'disableAutoPopup'));
+    }
+
     public function signup()
     {
         if (global_setting()->disable_landing_site) {

@@ -1,0 +1,1015 @@
+/* ==========================================================================
+   GENI MENU — RESTAURANT SCROLL EXPERIENCE OVERLAY & JOURNEY RAIL
+   ========================================================================== */
+
+/* Top Dining Journey Scroll Progress Bar */
+#geni-dining-progress-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(39, 19, 13, 0.18);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+#geni-dining-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #C58B50 0%, #F2C58D 55%, #FFF8F0 100%);
+  box-shadow: 0 0 12px rgba(242, 197, 141, 0.75);
+}
+
+/* Bottom-Left 3D Geni Chef Companion Stage */
+#geni-restaurant-stage {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 215px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 450;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.geni-stage-orb {
+  position: relative;
+  width: 174px;
+  height: 174px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 60%,
+    rgba(242, 197, 141, 0.28) 0%,
+    rgba(45, 22, 14, 0.8) 62%,
+    rgba(24, 11, 6, 0.94) 100%
+  );
+  border: 1.5px solid rgba(242, 197, 141, 0.45);
+  box-shadow:
+    0 18px 40px rgba(20, 8, 4, 0.44),
+    0 0 28px rgba(197, 139, 80, 0.22),
+    inset 0 0 24px rgba(242, 197, 141, 0.16);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+#geni-scene-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#geni-caption-pill {
+  margin-top: -14px;
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(39, 19, 13, 0.94);
+  border: 1px solid rgba(242, 197, 141, 0.52);
+  box-shadow: 0 8px 22px rgba(20, 8, 4, 0.32);
+  color: #FFF8F0;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.geni-caption-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F2C58D;
+  box-shadow: 0 0 0 0 rgba(242, 197, 141, 0.7);
+  animation: geniStagePulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes geniStagePulse {
+  0% { box-shadow: 0 0 0 0 rgba(242, 197, 141, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(242, 197, 141, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 197, 141, 0); }
+}
+
+#geni-restaurant-stage.is-fallback .geni-stage-orb {
+  display: none;
+}
+
+#geni-restaurant-stage.is-fallback #geni-caption-pill {
+  margin-top: 0;
+}
+
+/* Right-Edge Dining Journey Scroll Rail */
+#geni-journey-rail {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 7px;
+  border-radius: 999px;
+  background: rgba(39, 19, 13, 0.55);
+  border: 1px solid rgba(242, 197, 141, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.geni-rail-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.geni-rail-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 248, 240, 0.48);
+  border: 1px solid rgba(242, 197, 141, 0.5);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.geni-rail-dot:hover .geni-rail-pip {
+  background: #F2C58D;
+  transform: scale(1.25);
+}
+
+.geni-rail-dot.is-active .geni-rail-pip {
+  background: #F2C58D;
+  transform: scale(1.38);
+  box-shadow: 0 0 0 4px rgba(242, 197, 141, 0.28);
+}
+
+.geni-rail-tooltip {
+  position: absolute;
+  right: 22px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #27130D;
+  border: 1px solid rgba(242, 197, 141, 0.45);
+  color: #FFF8F0;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 16px rgba(20, 8, 4, 0.28);
+}
+
+.geni-rail-dot:hover .geni-rail-tooltip,
+.geni-rail-dot:focus-visible .geni-rail-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   3B. 7-STEP PINNED CUSTOMER DINING JOURNEY SECTION (#customer-journey)
+   ========================================================================== */
+.geni-journey-section {
+  position: relative;
+  background: linear-gradient(145deg, #1D0D07 0%, #2B140C 52%, #180A05 100%);
+  color: #FFF8F0;
+  overflow: hidden;
+  border-top: 1px solid rgba(242, 197, 141, 0.16);
+  border-bottom: 1px solid rgba(242, 197, 141, 0.16);
+}
+
+.geni-journey-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 86px 24px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.geni-journey-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.geni-journey-main-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 400;
+  color: #FFF8F0;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.geni-journey-main-title .gold-accent {
+  color: #F2C58D;
+  font-weight: 600;
+}
+
+.geni-journey-steps-nav {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.geni-jnav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(74, 41, 27, 0.35);
+  border: 1px solid rgba(197, 139, 80, 0.22);
+  color: rgba(255, 248, 240, 0.68);
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.geni-jnav-btn span {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: #F2C58D;
+  opacity: 0.78;
+}
+
+.geni-jnav-btn em {
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.geni-jnav-btn:hover {
+  border-color: rgba(242, 197, 141, 0.55);
+  color: #FFF8F0;
+}
+
+.geni-jnav-btn.is-active {
+  background: linear-gradient(135deg, rgba(197, 139, 80, 0.34), rgba(242, 197, 141, 0.18));
+  border-color: #F2C58D;
+  color: #FFF8F0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.geni-jnav-btn.is-active span {
+  opacity: 1;
+}
+
+.geni-journey-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 248, 240, 0.1);
+  overflow: hidden;
+}
+
+.geni-journey-track-fill {
+  width: 14.28%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C58B50 0%, #F2C58D 100%);
+  box-shadow: 0 0 12px rgba(242, 197, 141, 0.6);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.geni-journey-stage-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 38px;
+  align-items: center;
+}
+
+/* Left Narrative Panels */
+.geni-journey-narrative {
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.geni-journey-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.geni-journey-step.is-active {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.geni-jstep-counter {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #F2C58D;
+  margin-bottom: 10px;
+}
+
+.geni-jstep-counter .muted {
+  color: rgba(255, 248, 240, 0.42);
+}
+
+.geni-jstep-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  color: #FFF8F0;
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+.geni-jstep-desc {
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 248, 240, 0.8);
+  margin: 0 0 22px;
+  max-width: 460px;
+}
+
+.geni-jstep-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.geni-jstep-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(197, 139, 80, 0.16);
+  border: 1px solid rgba(242, 197, 141, 0.36);
+  color: #F2C58D;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.geni-journey-scroll-hint {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: rgba(255, 248, 240, 0.56);
+}
+
+.geni-journey-scroll-hint .mouse-dot {
+  width: 18px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(242, 197, 141, 0.55);
+  position: relative;
+}
+
+.geni-journey-scroll-hint .mouse-dot::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 6px;
+  border-radius: 999px;
+  background: #F2C58D;
+  animation: geniScrollWheel 1.6s infinite;
+}
+
+@keyframes geniScrollWheel {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 10px); }
+}
+
+/* Right Visual Stage */
+.geni-journey-visual-stage {
+  position: relative;
+  height: 465px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(242, 197, 141, 0.3);
+  background: #140804;
+  box-shadow: 0 28px 65px rgba(8, 3, 1, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.geni-jscene-bg-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.geni-jscene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.65s ease, transform 1.2s ease;
+  filter: brightness(0.62) saturate(1.06);
+}
+
+.geni-jscene-bg.is-active {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.geni-jscene-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(28, 12, 6, 0.25) 0%, rgba(20, 8, 4, 0.78) 100%);
+}
+
+/* Step 02 QR Scanner Reticle */
+.geni-j-qr-reticle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#customer-journey[data-active-step="1"] .geni-j-qr-reticle {
+  opacity: 1;
+}
+
+.geni-j-qr-reticle .qr-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: #F2C58D;
+  border-style: solid;
+}
+
+.geni-j-qr-reticle .tl { top: 44px; left: 48px; border-width: 3px 0 0 3px; border-radius: 6px 0 0 0; }
+.geni-j-qr-reticle .tr { top: 44px; right: 48px; border-width: 3px 3px 0 0; border-radius: 0 6px 0 0; }
+.geni-j-qr-reticle .bl { bottom: 44px; left: 48px; border-width: 0 0 3px 3px; border-radius: 0 0 0 6px; }
+.geni-j-qr-reticle .br { bottom: 44px; right: 48px; border-width: 0 3px 3px 0; border-radius: 0 0 6px 0; }
+
+.geni-j-qr-reticle .qr-scan-beam {
+  position: absolute;
+  left: 58px;
+  right: 58px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #F2C58D, transparent);
+  box-shadow: 0 0 14px #F2C58D;
+  animation: geniLaserSweep 2s ease-in-out infinite;
+}
+
+.geni-j-qr-reticle .qr-scan-label {
+  position: absolute;
+  top: 22px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(24, 11, 6, 0.85);
+  border: 1px solid rgba(242, 197, 141, 0.5);
+  color: #F2C58D;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@keyframes geniLaserSweep {
+  0%, 100% { top: 68px; }
+  50% { top: calc(100% - 68px); }
+}
+
+/* 3D Rotating Phone Mockup */
+.geni-j-phone-perspective {
+  position: relative;
+  z-index: 4;
+  perspective: 1100px;
+}
+
+.geni-j-phone-3d {
+  width: 224px;
+  height: 396px;
+  border-radius: 32px;
+  background: #1A0B06;
+  border: 2px solid rgba(242, 197, 141, 0.58);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(197, 139, 80, 0.25);
+  padding: 12px;
+  transform-style: preserve-3d;
+  position: relative;
+  will-change: transform;
+}
+
+.geni-j-phone-notch {
+  width: 72px;
+  height: 14px;
+  background: #0F0603;
+  border-radius: 0 0 10px 10px;
+  margin: -12px auto 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.geni-j-phone-screen {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 10px);
+  border-radius: 22px;
+  background: #FFF8F0;
+  color: #27130D;
+  overflow: hidden;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.geni-j-screen {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.geni-j-screen.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.jphone-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8A5328;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(197, 139, 80, 0.22);
+  margin-bottom: 10px;
+}
+
+.jphone-welcome-box,
+.jphone-kot-live,
+.jphone-paid-box,
+.jphone-served-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.jphone-crest,
+.pulse-ring,
+.paid-check {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #27130D;
+  color: #F2C58D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 8px 20px rgba(39, 19, 13, 0.2);
+}
+
+.paid-check {
+  background: #1B7F4B;
+  color: #FFFFFF;
+}
+
+.jphone-welcome-box h4,
+.jphone-kot-live h4,
+.jphone-paid-box h4,
+.jphone-served-box h4 {
+  font-family: 'Cinzel', serif !important;
+  font-size: 14px;
+  margin: 0;
+  color: #27130D;
+  font-weight: 700 !important;
+}
+
+.jphone-welcome-box p,
+.jphone-kot-live p,
+.jphone-paid-box p,
+.jphone-served-box p {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #6B5549;
+  margin: 0;
+}
+
+.jphone-cta-chip,
+.jphone-status-chip {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #27130D;
+  color: #F2C58D;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.jphone-qr-box {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(197, 139, 80, 0.55);
+  border-radius: 16px;
+  margin: 8px 0 12px;
+  background: #FAF1E6;
+  overflow: hidden;
+}
+
+.jphone-qr-box i {
+  font-size: 86px;
+  color: #27130D;
+}
+
+.jphone-qr-laser {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  background: #C58B50;
+  box-shadow: 0 0 10px #C58B50;
+  animation: geniPhoneLaser 1.6s ease-in-out infinite;
+}
+
+@keyframes geniPhoneLaser {
+  0%, 100% { top: 20%; }
+  50% { top: 78%; }
+}
+
+.jphone-cat-pills {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.jphone-cat-pills span {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #F4E6D6;
+  color: #603A28;
+}
+
+.jphone-cat-pills span.active {
+  background: #27130D;
+  color: #F2C58D;
+}
+
+.jphone-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jphone-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 139, 80, 0.25);
+}
+
+.jphone-menu-item img {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.jphone-menu-item div {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.jphone-menu-item strong {
+  font-size: 11px;
+  color: #27130D;
+}
+
+.jphone-menu-item span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #A35C2E;
+}
+
+.jphone-cart-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.jphone-cart-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #27130D;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(197, 139, 80, 0.25);
+}
+
+.jphone-cart-row.sub {
+  font-size: 10.5px;
+  color: #7D5E4C;
+}
+
+.jphone-cart-total {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 10px 0;
+  color: #27130D;
+}
+
+.jphone-place-btn {
+  text-align: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #C58B50, #A35C2E);
+  color: #FFF8F0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jphone-progress-steps {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.jphone-progress-steps span {
+  font-size: 9.5px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #EFE3D4;
+  color: #6B5549;
+  font-weight: 600;
+}
+
+.jphone-progress-steps span.done {
+  background: #27130D;
+  color: #F2C58D;
+}
+
+.jphone-progress-steps span.active {
+  background: #C58B50;
+  color: #FFF8F0;
+}
+
+.jphone-served-box img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #C58B50;
+  box-shadow: 0 12px 24px rgba(39, 19, 13, 0.22);
+}
+
+/* Floating Food Dish Cards (Dynamic Reveals on Menu, Order & Served) */
+.geni-j-float-dish {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  background: rgba(28, 12, 6, 0.92);
+  border: 1px solid rgba(242, 197, 141, 0.45);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.geni-j-float-dish img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.geni-j-float-dish strong {
+  display: block;
+  font-size: 12px;
+  color: #FFF8F0;
+}
+
+.geni-j-float-dish span {
+  font-size: 11px;
+  color: #F2C58D;
+}
+
+.geni-j-float-dish.dish-a {
+  top: 32px;
+  left: 22px;
+}
+
+.geni-j-float-dish.dish-b {
+  bottom: 34px;
+  left: 26px;
+}
+
+#customer-journey[data-active-step="2"] .geni-j-float-dish,
+#customer-journey[data-active-step="3"] .geni-j-float-dish.dish-a,
+#customer-journey[data-active-step="5"] .geni-j-float-dish {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Floating Order -> KDS -> POS Dashboard Transition Card */
+.geni-j-dashboard-card {
+  position: absolute;
+  right: 22px;
+  bottom: 28px;
+  z-index: 5;
+  min-width: 215px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(24, 10, 5, 0.94);
+  border: 1px solid rgba(242, 197, 141, 0.52);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateX(22px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+#customer-journey[data-active-step="3"] .geni-j-dashboard-card,
+#customer-journey[data-active-step="4"] .geni-j-dashboard-card,
+#customer-journey[data-active-step="6"] .geni-j-dashboard-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.jdash-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.jdash-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px #4ADE80;
+}
+
+.jdash-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #F2C58D;
+}
+
+.jdash-badge {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(242, 197, 141, 0.18);
+  color: #FFF8F0;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.jdash-body {
+  font-size: 12px;
+  color: rgba(255, 248, 240, 0.85);
+}
+
+/* Tablet & Mobile Responsive Layout for Customer Journey */
+@media (max-width: 991px) {
+  .geni-journey-shell {
+    min-height: auto;
+    padding: 58px 16px 52px;
+  }
+  .geni-journey-steps-nav {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .geni-journey-steps-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .geni-jnav-btn {
+    flex: 0 0 auto;
+  }
+  .geni-journey-stage-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .geni-journey-narrative {
+    min-height: 190px;
+  }
+  .geni-journey-visual-stage {
+    height: 410px;
+  }
+  .geni-j-float-dish {
+    display: none;
+  }
+  .geni-journey-scroll-hint {
+    display: none;
+  }
+}
+
+/* Compact laptop / tablet adjustment for floating 3D companion */
+@media (max-width: 1199px) {
+  #geni-restaurant-stage {
+    left: 12px;
+    bottom: 14px;
+    width: 165px;
+  }
+  .geni-stage-orb {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* On mobile (< 768px), hide corner 3D orb & right rail so screen stays spacious */
+@media (max-width: 767px) {
+  #geni-restaurant-stage {
+    left: 12px;
+    bottom: 16px;
+    width: auto;
+  }
+  .geni-stage-orb {
+    display: none !important;
+  }
+  #geni-caption-pill {
+    margin-top: 0;
+    font-size: 10.5px;
+    padding: 5px 11px;
+  }
+  #geni-journey-rail {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #geni-dining-progress-wrap,
+  #geni-restaurant-stage,
+  #geni-journey-rail {
+    display: none !important;
+  }
+}

@@ -806,6 +806,12 @@
         <a href="{{ route('home') }}" class="nav-menu-link {{ request()->routeIs('home') ? 'nav-active' : '' }}">Home</a>
       </li>
 
+      {{-- 0B. Interactive Dining Experience (hidden — now 1st section of Home)
+      <li class="nav-menu-item">
+        <a href="{{ route('experience') }}" class="nav-menu-link {{ request()->routeIs('experience') ? 'nav-active' : '' }}">Experience</a>
+      </li>
+      --}}
+
       <!-- 1. Features -->
       <li class="nav-menu-item">
         <a href="{{ route('features') }}" class="nav-menu-link {{ request()->routeIs('features') ? 'nav-active' : '' }}">Features</a>
@@ -1037,6 +1043,15 @@
         <span style="font-size: 14px; color: #F2C58D;">&rarr;</span>
       </a>
     </li>
+
+    {{-- Hidden Experience mobile link
+    <li class="mobile-list-item">
+      <a href="{{ route('experience') }}" class="mobile-direct-link" onclick="closeGeniMobile()">
+        <span>Experience</span>
+        <span style="font-size: 14px; color: #F2C58D;">&rarr;</span>
+      </a>
+    </li>
+    --}}
 
     <li class="mobile-list-item">
       <a href="{{ route('features') }}" class="mobile-direct-link" onclick="closeGeniMobile()">

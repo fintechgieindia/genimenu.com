@@ -49,7 +49,8 @@
 
 * { box-sizing: border-box; }
 html, body {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   max-width: 100vw;
 }
 
@@ -62,7 +63,8 @@ body {
   font-weight: 400;
   margin: 0;
   padding: 0;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -2973,6 +2975,20 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
 </style>
 
 <!-- ==========================================================================
+     0A. REAL-TIME DINING EXPERIENCE SECTION (First Section on Homepage)
+     ========================================================================== -->
+@include('frontend.partials.dining-experience-section')
+
+<!-- ==========================================================================
+     0. RESTAURANT SCROLL EXPERIENCE OVERLAY & DINING JOURNEY RAIL
+     ========================================================================== -->
+<div id="geni-dining-progress-wrap" aria-hidden="true">
+  <div id="geni-dining-progress-bar"></div>
+</div>
+
+<nav id="geni-journey-rail" aria-label="Dining journey navigation"></nav>
+
+<!-- ==========================================================================
      1. HERO SECTION (Dark Chocolate & Ambient Restaurant Scene)
      ========================================================================== -->
 <header class="hero geni-hero" id="hero">
@@ -3313,6 +3329,288 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <!-- Right Column Placeholder (visual devices are directly in the background) -->
     <div class="geni-why-spacer" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     3B. 7-STEP CUSTOMER DINING JOURNEY (Pinned Scroll Storytelling Experience)
+     ========================================================================== -->
+<section class="geni-journey-section" id="customer-journey" style="display: none !important;" aria-hidden="true">
+  <div class="geni-journey-shell">
+    <!-- Top Header & Interactive 7-Stage Progress Bar -->
+    <div class="geni-journey-top">
+      <div class="geni-journey-heading-row">
+        <div class="geni-section-eyebrow" style="margin-bottom: 6px;">
+          <span class="dash"></span>
+          <span style="color: var(--geni-champagne);">CUSTOMER DINING JOURNEY</span>
+        </div>
+        <h2 class="geni-journey-main-title">
+          From Entry to Checkout — <span class="gold-accent">Experience Every Moment</span>
+        </h2>
+      </div>
+
+      <div class="geni-journey-steps-nav" role="tablist" aria-label="Customer Dining Journey Steps">
+        <button type="button" class="geni-jnav-btn is-active" data-step="0"><span>01</span><em>Enter</em></button>
+        <button type="button" class="geni-jnav-btn" data-step="1"><span>02</span><em>Scan QR</em></button>
+        <button type="button" class="geni-jnav-btn" data-step="2"><span>03</span><em>Menu</em></button>
+        <button type="button" class="geni-jnav-btn" data-step="3"><span>04</span><em>Order</em></button>
+        <button type="button" class="geni-jnav-btn" data-step="4"><span>05</span><em>Kitchen</em></button>
+        <button type="button" class="geni-jnav-btn" data-step="5"><span>06</span><em>Served</em></button>
+        <button type="button" class="geni-jnav-btn" data-step="6"><span>07</span><em>Pay</em></button>
+      </div>
+
+      <div class="geni-journey-track">
+        <div class="geni-journey-track-fill" id="geni-journey-track-fill"></div>
+      </div>
+    </div>
+
+    <!-- Main Pinned Split Stage -->
+    <div class="geni-journey-stage-grid">
+      <!-- Left: 7-Step Story Panels -->
+      <div class="geni-journey-narrative">
+        <article class="geni-journey-step is-active" data-journey-step="0">
+          <div class="geni-jstep-counter">STEP 01 <span class="muted">/ 07</span></div>
+          <h3 class="geni-jstep-title">Walk Into the Restaurant</h3>
+          <p class="geni-jstep-desc">
+            Guests step into a warm, modern dining atmosphere and take their seat at a thoughtfully set table — welcomed instantly without waiting for paper menus.
+          </p>
+          <div class="geni-jstep-pills">
+            <span class="geni-jstep-pill"><i class="bi bi-door-open"></i> Table Seated</span>
+            <span class="geni-jstep-pill"><i class="bi bi-sparkles"></i> Zero Wait Time</span>
+          </div>
+        </article>
+
+        <article class="geni-journey-step" data-journey-step="1">
+          <div class="geni-jstep-counter">STEP 02 <span class="muted">/ 07</span></div>
+          <h3 class="geni-jstep-title">Scan Table QR Code</h3>
+          <p class="geni-jstep-desc">
+            A quick smartphone scan of the branded Geni Menu table stand launches the restaurant&rsquo;s digital menu right in the browser — no app download needed.
+          </p>
+          <div class="geni-jstep-pills">
+            <span class="geni-jstep-pill"><i class="bi bi-qr-code-scan"></i> Instant QR Launch</span>
+            <span class="geni-jstep-pill"><i class="bi bi-phone"></i> App-Free Access</span>
+          </div>
+        </article>
+
+        <article class="geni-journey-step" data-journey-step="2">
+          <div class="geni-jstep-counter">STEP 03 <span class="muted">/ 07</span></div>
+          <h3 class="geni-jstep-title">Explore Digital Menu</h3>
+          <p class="geni-jstep-desc">
+            Guests browse curated categories with mouth-watering food photography, chef specials, transparent prices, dietary tags, and real-time offers.
+          </p>
+          <div class="geni-jstep-pills">
+            <span class="geni-jstep-pill"><i class="bi bi-images"></i> Visual Dish Cards</span>
+            <span class="geni-jstep-pill"><i class="bi bi-tag"></i> Live Combo Offers</span>
+          </div>
+        </article>
+
+        <article class="geni-journey-step" data-journey-step="3">
+          <div class="geni-jstep-counter">STEP 04 <span class="muted">/ 07</span></div>
+          <h3 class="geni-jstep-title">Select &amp; Place Order</h3>
+          <p class="geni-jstep-desc">
+            Customize spice levels or add-ons, adjust quantities effortlessly in the interactive cart, and confirm the table order in a single tap.
+          </p>
+          <div class="geni-jstep-pills">
+            <span class="geni-jstep-pill"><i class="bi bi-sliders"></i> Custom Add-Ons</span>
+            <span class="geni-jstep-pill"><i class="bi bi-bag-check"></i> 1-Tap Cart Confirm</span>
+          </div>
+        </article>
+
+        <article class="geni-journey-step" data-journey-step="4">
+          <div class="geni-jstep-counter">STEP 05 <span class="muted">/ 07</span></div>
+          <h3 class="geni-jstep-title">Kitchen Receives Order</h3>
+          <p class="geni-jstep-desc">
+            The order routes directly to the Kitchen Display System (KDS) &amp; KOT printer with table number and modifiers — chefs start prepping immediately.
+          </p>
+          <div class="geni-jstep-pills">
+            <span class="geni-jstep-pill"><i class="bi bi-display"></i> Live KDS Sync</span>
+            <span class="geni-jstep-pill"><i class="bi bi-fire"></i> Instant KOT Ticket</span>
+          </div>
+        </article>
+
+        <article class="geni-journey-step" data-journey-step="5">
+          <div class="geni-jstep-counter">STEP 06 <span class="muted">/ 07</span></div>
+          <h3 class="geni-jstep-title">Food Is Served Fresh</h3>
+          <p class="geni-jstep-desc">
+            As soon as the chef marks the ticket ready, staff deliver piping-hot signature dishes straight to Table 04 with flawless timing.
+          </p>
+          <div class="geni-jstep-pills">
+            <span class="geni-jstep-pill"><i class="bi bi-bell"></i> Ready Notification</span>
+            <span class="geni-jstep-pill"><i class="bi bi-cup-hot"></i> Served Hot &amp; Accurate</span>
+          </div>
+        </article>
+
+        <article class="geni-journey-step" data-journey-step="6">
+          <div class="geni-jstep-counter">STEP 07 <span class="muted">/ 07</span></div>
+          <h3 class="geni-jstep-title">Pay &amp; Enjoy</h3>
+          <p class="geni-jstep-desc">
+            Guests review their live itemized bill and pay seamlessly via UPI, GPay, or card — synced automatically with Geni POS billing &amp; GST reports.
+          </p>
+          <div class="geni-jstep-pills">
+            <span class="geni-jstep-pill"><i class="bi bi-upi"></i> UPI &amp; Card Pay</span>
+            <span class="geni-jstep-pill"><i class="bi bi-check2-circle"></i> POS Auto-Settled</span>
+          </div>
+        </article>
+
+        <div class="geni-journey-scroll-hint">
+          <span class="mouse-dot"></span>
+          <span>Scroll to step through the dining experience</span>
+        </div>
+      </div>
+
+      <!-- Right: Pinned Cinematic Scene + 3D Mobile + Floating Dishes & KDS/POS Cards -->
+      <div class="geni-journey-visual-stage">
+        <!-- Layered Cinematic Restaurant Backdrops -->
+        <div class="geni-jscene-bg-frame">
+          <img src="{{ asset('assets/images/home/hero1.png') }}" alt="Walk Into Restaurant" class="geni-jscene-bg is-active" data-bg-step="0">
+          <img src="{{ asset('assets/images/home/how-step-1.png') }}" alt="Scan Table QR Code" class="geni-jscene-bg" data-bg-step="1">
+          <img src="{{ asset('assets/images/home/how-step-2.png') }}" alt="Explore Digital Menu" class="geni-jscene-bg" data-bg-step="2">
+          <img src="{{ asset('assets/images/home/social-2.png') }}" alt="Select and Place Order" class="geni-jscene-bg" data-bg-step="3">
+          <img src="{{ asset('assets/images/conv-right-chef-hd.png') }}" alt="Kitchen Receives Order" class="geni-jscene-bg" data-bg-step="4">
+          <img src="{{ asset('assets/images/home/how-step-3.png') }}" alt="Food Is Served" class="geni-jscene-bg" data-bg-step="5">
+          <img src="{{ asset('assets/images/counter_payment_1.jpg') }}" alt="Pay and Enjoy" class="geni-jscene-bg" data-bg-step="6">
+          <div class="geni-jscene-scrim"></div>
+        </div>
+
+        <!-- Animated QR Scanner Laser Overlay (Active on Step 02) -->
+        <div class="geni-j-qr-reticle" aria-hidden="true">
+          <div class="qr-corner tl"></div>
+          <div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div>
+          <div class="qr-corner br"></div>
+          <div class="qr-scan-beam"></div>
+          <span class="qr-scan-label">GENI MENU QR DETECTED</span>
+        </div>
+
+        <!-- 3D Rotating Phone Mockup -->
+        <div class="geni-j-phone-perspective">
+          <div class="geni-j-phone-3d" id="geni-j-phone-3d">
+            <div class="geni-j-phone-notch"></div>
+            <div class="geni-j-phone-screen">
+              <!-- Screen 01: Welcome Table -->
+              <div class="geni-j-screen is-active" data-phone-step="0">
+                <div class="jphone-topbar"><span>GENI MENU</span><span>Table 04</span></div>
+                <div class="jphone-welcome-box">
+                  <div class="jphone-crest"><i class="bi bi-shop"></i></div>
+                  <h4>Welcome, Guest</h4>
+                  <p>Point your camera at the table QR stand to begin dining.</p>
+                  <div class="jphone-cta-chip">Table 04 Ready</div>
+                </div>
+              </div>
+
+              <!-- Screen 02: QR Scan Transition -->
+              <div class="geni-j-screen" data-phone-step="1">
+                <div class="jphone-topbar"><span>SCANNER</span><span>Live</span></div>
+                <div class="jphone-qr-box">
+                  <i class="bi bi-qr-code"></i>
+                  <div class="jphone-qr-laser"></div>
+                </div>
+                <div class="jphone-status-chip">Opening Digital Menu...</div>
+              </div>
+
+              <!-- Screen 03: Digital Menu -->
+              <div class="geni-j-screen" data-phone-step="2">
+                <div class="jphone-topbar"><span>DIGITAL MENU</span><span>48 Dishes</span></div>
+                <div class="jphone-cat-pills">
+                  <span class="active">Chef Specials</span><span>Starters</span><span>Beverages</span>
+                </div>
+                <div class="jphone-menu-list">
+                  <div class="jphone-menu-item">
+                    <img src="{{ asset('assets/images/thumb-paneer-tikka.jpg') }}" alt="Paneer Tikka">
+                    <div><strong>Paneer Sizzler</strong><span>&#8377;340</span></div>
+                  </div>
+                  <div class="jphone-menu-item">
+                    <img src="{{ asset('assets/images/thumb-masala-dosa.jpg') }}" alt="Masala Dosa">
+                    <div><strong>Ghee Roast Dosa</strong><span>&#8377;180</span></div>
+                  </div>
+                  <div class="jphone-menu-item">
+                    <img src="{{ asset('assets/images/cinnamon-swirl-latte.jpg') }}" alt="Latte">
+                    <div><strong>Cinnamon Latte</strong><span>&#8377;210</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 04: Cart & Place Order -->
+              <div class="geni-j-screen" data-phone-step="3">
+                <div class="jphone-topbar"><span>YOUR CART</span><span>3 Items</span></div>
+                <div class="jphone-cart-rows">
+                  <div class="jphone-cart-row"><span>1&times; Paneer Sizzler</span><strong>&#8377;340</strong></div>
+                  <div class="jphone-cart-row sub"><span>+ Extra Mint Chutney</span><span>&#8377;40</span></div>
+                  <div class="jphone-cart-row"><span>2&times; Cinnamon Latte</span><strong>&#8377;420</strong></div>
+                </div>
+                <div class="jphone-cart-total"><span>Total (incl. GST)</span><strong>&#8377;840</strong></div>
+                <div class="jphone-place-btn">Place Order &rarr;</div>
+              </div>
+
+              <!-- Screen 05: Order Sent to Kitchen -->
+              <div class="geni-j-screen" data-phone-step="4">
+                <div class="jphone-topbar"><span>ORDER #104</span><span>In Kitchen</span></div>
+                <div class="jphone-kot-live">
+                  <div class="pulse-ring"><i class="bi bi-fire"></i></div>
+                  <h4>Preparing Your Food</h4>
+                  <p>Chef received KOT #104 &bull; Est. 10 mins</p>
+                  <div class="jphone-progress-steps">
+                    <span class="done">Confirmed</span>
+                    <span class="active">Cooking</span>
+                    <span>Serving</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 06: Food Is Served -->
+              <div class="geni-j-screen" data-phone-step="5">
+                <div class="jphone-topbar"><span>TABLE 04</span><span>Served</span></div>
+                <div class="jphone-served-box">
+                  <img src="{{ asset('assets/images/paneer-tikka-sizzler.jpg') }}" alt="Served Dish">
+                  <h4>Enjoy Your Meal!</h4>
+                  <p>All dishes served fresh to your table.</p>
+                </div>
+              </div>
+
+              <!-- Screen 07: Pay & Enjoy -->
+              <div class="geni-j-screen" data-phone-step="6">
+                <div class="jphone-topbar"><span>CHECKOUT</span><span>Paid</span></div>
+                <div class="jphone-paid-box">
+                  <div class="paid-check"><i class="bi bi-check-lg"></i></div>
+                  <h4>&#8377;840 Paid via UPI</h4>
+                  <p>Receipt sent &bull; Synced to Geni POS</p>
+                  <div class="jphone-cta-chip">Thank You! &#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Dish Reveals (Steps 03, 04, 06) -->
+        <div class="geni-j-float-dish dish-a">
+          <img src="{{ asset('assets/images/paneer-tikka-sizzler.jpg') }}" alt="Paneer Tikka Sizzler">
+          <div>
+            <strong>Paneer Tikka Sizzler</strong>
+            <span>&#8377;340 &bull; Chef&rsquo;s Choice</span>
+          </div>
+        </div>
+
+        <div class="geni-j-float-dish dish-b">
+          <img src="{{ asset('assets/images/cinnamon-swirl-latte.jpg') }}" alt="Cinnamon Latte">
+          <div>
+            <strong>Cinnamon Latte</strong>
+            <span>&#8377;210 &bull; Fresh Brew</span>
+          </div>
+        </div>
+
+        <!-- Floating Order -> KDS -> POS Dashboard Transition Card (Steps 04, 05, 07) -->
+        <div class="geni-j-dashboard-card" id="geni-j-dashboard-card">
+          <div class="jdash-head">
+            <span class="jdash-dot"></span>
+            <span class="jdash-label" id="geni-jdash-title">KDS KITCHEN LIVE</span>
+            <span class="jdash-badge" id="geni-jdash-badge">#104</span>
+          </div>
+          <div class="jdash-body" id="geni-jdash-body">
+            Table 04 &bull; 3 Items &bull; Preparing
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -4350,5 +4648,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 </script>
+
+@push('scripts')
+  @vite([
+    'resources/css/dining-experience.css',
+    'resources/css/geni-animation.css',
+    'resources/js/animations/dining-experience.js',
+    'resources/js/animations/scroll-controller.js',
+  ])
+@endpush
 
 @endsection
