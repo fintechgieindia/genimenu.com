@@ -227,14 +227,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZEH19E1PJ"></script>
+    <!-- Google tag (gtm.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQJPNXH7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
+        function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-
-        gtag('config', 'G-RZEH19E1PJ');
     </script>
 
 
@@ -824,11 +822,7 @@
                 <h5>Office Address</h5>
                 <div class="footer-office-block">
                     <p class="footer-company-name">WeGeni - IT Services &amp; Consulting Pvt. Ltd</p>
-                    <p class="footer-office-address">
-                        13/9, 2nd Floor, HDFC Bank Upstairs,<br>
-                        West Car Street, Tiruchengode,<br>
-                        Namakkal, Tamil Nadu - 637211, India
-                    </p>
+                    <p class="footer-office-address">TamilNadu, India</p>
                     <div class="footer-contact-item">
                         <i class="bi bi-telephone-fill" aria-hidden="true"></i>
                         <span>Contact: <a href="tel:+918667205661">+91 86672 05661</a></span>
