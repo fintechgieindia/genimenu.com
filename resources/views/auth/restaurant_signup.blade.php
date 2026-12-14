@@ -47,7 +47,7 @@
   .signup-visual-bg {
     position: absolute;
     inset: 0;
-    background-image: url('{{ asset('assets/images/home/register.png') }}');
+    background-image: url('{{ asset('assets/images/home/register.webp') }}');
     background-size: cover;
     background-position: center;
     transform: scale(1.02);

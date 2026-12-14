@@ -172,7 +172,7 @@
 .gp-hero-section {
   position: relative;
   background-color: #27130D;
-  background-image: url('{{ asset("assets/images/home/partnerhero.png") }}');
+  background-image: url('{{ asset("assets/images/home/partnerhero.webp") }}');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1352,7 +1352,7 @@
 .gp-final-cta-section {
   position: relative;
   background-color: #27130D;
-  background-image: url('{{ asset("assets/images/home/partnercta.png") }}');
+  background-image: url('{{ asset("assets/images/home/partnercta.webp") }}');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

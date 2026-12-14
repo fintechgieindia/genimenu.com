@@ -146,7 +146,7 @@ body {
   position: relative;
   background-color: #1F0E07;
   background: linear-gradient(90deg, rgba(31, 14, 7, 0.92) 0%, rgba(31, 14, 7, 0.82) 48%, rgba(31, 14, 7, 0) 68%),
-              url('{{ asset('assets/images/home/pricingheeroo.png') }}') right center / cover no-repeat;
+              url('{{ asset('assets/images/home/pricingheeroo.webp') }}') right center / cover no-repeat;
   padding: 52px 24px 46px;
   color: #FFFFFF;
   overflow: hidden;
@@ -1523,7 +1523,7 @@ body {
 .final-cta-section {
   position: relative;
   width: 100%;
-  background: #241108 url('{{ asset('assets/images/home/pricingcta.png') }}') center center / cover no-repeat;
+  background: #241108 url('{{ asset('assets/images/home/pricingcta.webp') }}') center center / cover no-repeat;
   padding: 48px 24px 52px;
   display: flex;
   align-items: center;
@@ -1676,7 +1676,7 @@ body {
 @media (max-width: 992px) {
   .pricing-hero-section {
     background-image: linear-gradient(180deg, rgba(31, 14, 7, 0.94) 0%, rgba(31, 14, 7, 0.90) 100%),
-                      url('{{ asset('assets/images/home/pricingheeroo.png') }}');
+                      url('{{ asset('assets/images/home/pricingheeroo.webp') }}');
     background-position: center;
     padding: 42px 20px 36px;
   }
@@ -2068,7 +2068,7 @@ body {
 
       {{-- Right Visual: Digital Menu Tablet Mockup (for mobile/tablet screens) --}}
       <div class="pricing-hero-visual">
-        <img src="{{ asset('assets/images/pricing_hero_tablet_heeroo.png') }}" alt="Geni Menu Restaurant Digital Menu Tablet Mockup">
+        <img src="{{ asset('assets/images/pricing_hero_tablet_heeroo.webp') }}" alt="Geni Menu Restaurant Digital Menu Tablet Mockup">
       </div>
 
     </div>

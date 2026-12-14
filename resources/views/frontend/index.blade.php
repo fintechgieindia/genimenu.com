@@ -493,7 +493,7 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
 .geni-why-section {
   position: relative;
   background-color: #FCF2EA !important;
-  background-image: url('{{ asset("assets/images/home/genimenu.png") }}') !important;
+  background-image: url('{{ asset("assets/images/home/genimenu.webp") }}') !important;
   background-repeat: no-repeat !important;
   background-position: right center !important;
   background-size: cover !important;
@@ -2056,7 +2056,7 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
 .geni-final-cta-section {
   position: relative;
   background-color: #27130D !important;
-  background-image: linear-gradient(180deg, rgba(39, 19, 13, 0.60) 0%, rgba(39, 19, 13, 0.72) 100%), url('{{ asset("assets/images/home/cta.png") }}') !important;
+  background-image: linear-gradient(180deg, rgba(39, 19, 13, 0.60) 0%, rgba(39, 19, 13, 0.72) 100%), url('{{ asset("assets/images/home/cta.webp") }}') !important;
   background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
@@ -3089,11 +3089,12 @@ p, li, .geni-hero-desc, .geni-why-desc, .geni-integrations-desc,
     <!-- Right Column: Product Showcase -->
     <div class="geni-hero-right">
       <div class="geni-hero-showcase-box">
-        <img src="{{ asset('assets/images/home/hero1.png') }}"
+        <img src="{{ asset('assets/images/home/hero1.webp') }}"
              alt="Geni Menu Digital Restaurant Tablet and QR Stand on Wooden Table"
              class="geni-hero-showcase-img"
              loading="eager"
-             decoding="async">
+             fetchpriority="high"
+             decoding="async" width="1400" height="788">
       </div>
     </div>
   </div>
@@ -3462,13 +3463,13 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="geni-journey-visual-stage">
         <!-- Layered Cinematic Restaurant Backdrops -->
         <div class="geni-jscene-bg-frame">
-          <img src="{{ asset('assets/images/home/hero1.png') }}" alt="Walk Into Restaurant" class="geni-jscene-bg is-active" data-bg-step="0">
-          <img src="{{ asset('assets/images/home/how-step-1.png') }}" alt="Scan Table QR Code" class="geni-jscene-bg" data-bg-step="1">
-          <img src="{{ asset('assets/images/home/how-step-2.png') }}" alt="Explore Digital Menu" class="geni-jscene-bg" data-bg-step="2">
-          <img src="{{ asset('assets/images/home/social-2.png') }}" alt="Select and Place Order" class="geni-jscene-bg" data-bg-step="3">
-          <img src="{{ asset('assets/images/conv-right-chef-hd.png') }}" alt="Kitchen Receives Order" class="geni-jscene-bg" data-bg-step="4">
-          <img src="{{ asset('assets/images/home/how-step-3.png') }}" alt="Food Is Served" class="geni-jscene-bg" data-bg-step="5">
-          <img src="{{ asset('assets/images/counter_payment_1.jpg') }}" alt="Pay and Enjoy" class="geni-jscene-bg" data-bg-step="6">
+          <img src="{{ asset('assets/images/home/hero1.webp') }}" alt="Walk Into Restaurant" class="geni-jscene-bg is-active" data-bg-step="0" width="1400" height="788" loading="lazy">
+          <img src="{{ asset('assets/images/home/how-step-1.webp') }}" alt="Scan Table QR Code" class="geni-jscene-bg" data-bg-step="1" width="1254" height="1254" loading="lazy">
+          <img src="{{ asset('assets/images/home/how-step-2.webp') }}" alt="Explore Digital Menu" class="geni-jscene-bg" data-bg-step="2" width="1254" height="1254" loading="lazy">
+          <img src="{{ asset('assets/images/home/social-2.webp') }}" alt="Select and Place Order" class="geni-jscene-bg" data-bg-step="3" width="368" height="402" loading="lazy">
+          <img src="{{ asset('assets/images/conv-right-chef-hd.webp') }}" alt="Kitchen Receives Order" class="geni-jscene-bg" data-bg-step="4" width="780" height="614" loading="lazy">
+          <img src="{{ asset('assets/images/home/how-step-3.webp') }}" alt="Food Is Served" class="geni-jscene-bg" data-bg-step="5" width="1254" height="1254" loading="lazy">
+          <img src="{{ asset('assets/images/counter_payment_1.jpg') }}" alt="Pay and Enjoy" class="geni-jscene-bg" data-bg-step="6" width="800" height="533" loading="lazy">
           <div class="geni-jscene-scrim"></div>
         </div>
 
@@ -3516,15 +3517,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
                 <div class="jphone-menu-list">
                   <div class="jphone-menu-item">
-                    <img src="{{ asset('assets/images/thumb-paneer-tikka.jpg') }}" alt="Paneer Tikka">
+                    <img src="{{ asset('assets/images/thumb-paneer-tikka.jpg') }}" alt="Paneer Tikka" width="160" height="107" loading="lazy">
                     <div><strong>Paneer Sizzler</strong><span>&#8377;340</span></div>
                   </div>
                   <div class="jphone-menu-item">
-                    <img src="{{ asset('assets/images/thumb-masala-dosa.jpg') }}" alt="Masala Dosa">
+                    <img src="{{ asset('assets/images/thumb-masala-dosa.jpg') }}" alt="Masala Dosa" width="160" height="107" loading="lazy">
                     <div><strong>Ghee Roast Dosa</strong><span>&#8377;180</span></div>
                   </div>
                   <div class="jphone-menu-item">
-                    <img src="{{ asset('assets/images/cinnamon-swirl-latte.jpg') }}" alt="Latte">
+                    <img src="{{ asset('assets/images/cinnamon-swirl-latte.webp') }}" alt="Latte" width="1024" height="1024" loading="lazy">
                     <div><strong>Cinnamon Latte</strong><span>&#8377;210</span></div>
                   </div>
                 </div>
@@ -3561,7 +3562,7 @@ document.addEventListener('DOMContentLoaded', function () {
               <div class="geni-j-screen" data-phone-step="5">
                 <div class="jphone-topbar"><span>TABLE 04</span><span>Served</span></div>
                 <div class="jphone-served-box">
-                  <img src="{{ asset('assets/images/paneer-tikka-sizzler.jpg') }}" alt="Served Dish">
+                  <img src="{{ asset('assets/images/paneer-tikka-sizzler.webp') }}" alt="Served Dish" width="1024" height="1024" loading="lazy">
                   <h4>Enjoy Your Meal!</h4>
                   <p>All dishes served fresh to your table.</p>
                 </div>
@@ -3583,7 +3584,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         <!-- Floating Dish Reveals (Steps 03, 04, 06) -->
         <div class="geni-j-float-dish dish-a">
-          <img src="{{ asset('assets/images/paneer-tikka-sizzler.jpg') }}" alt="Paneer Tikka Sizzler">
+          <img src="{{ asset('assets/images/paneer-tikka-sizzler.webp') }}" alt="Paneer Tikka Sizzler" width="1024" height="1024" loading="lazy">
           <div>
             <strong>Paneer Tikka Sizzler</strong>
             <span>&#8377;340 &bull; Chef&rsquo;s Choice</span>
@@ -3591,7 +3592,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
 
         <div class="geni-j-float-dish dish-b">
-          <img src="{{ asset('assets/images/cinnamon-swirl-latte.jpg') }}" alt="Cinnamon Latte">
+          <img src="{{ asset('assets/images/cinnamon-swirl-latte.webp') }}" alt="Cinnamon Latte" width="1024" height="1024" loading="lazy">
           <div>
             <strong>Cinnamon Latte</strong>
             <span>&#8377;210 &bull; Fresh Brew</span>
@@ -3649,7 +3650,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="geni-bento-mockup-order">
           <!-- Floating mini dish card (Left) -->
           <div class="floating-dish-card floating-dish-left">
-            <img src="{{ asset('assets/images/thumb-paneer-tikka.jpg') }}" alt="Margherita Pizza" class="floating-dish-img">
+            <img src="{{ asset('assets/images/thumb-paneer-tikka.jpg') }}" alt="Margherita Pizza" class="floating-dish-img" width="160" height="107" loading="lazy">
             <div class="floating-dish-info">
               <span class="floating-dish-name">Margherita Pizza</span>
               <span class="floating-dish-price">$14.50</span>
@@ -3684,7 +3685,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <!-- Floating mini dish card (Right) -->
           <div class="floating-dish-card floating-dish-right">
-            <img src="{{ asset('assets/images/thumb-fried-rice.jpg') }}" alt="Garlic Bread" class="floating-dish-img">
+            <img src="{{ asset('assets/images/thumb-fried-rice.jpg') }}" alt="Garlic Bread" class="floating-dish-img" width="160" height="128" loading="lazy">
             <div class="floating-dish-info">
               <span class="floating-dish-name">Garlic Bread</span>
               <span class="floating-dish-price">$8.00</span>
@@ -3890,12 +3891,12 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="geni-int-platforms-row">
           <!-- Swiggy -->
           <div class="geni-int-box-card" title="Swiggy">
-            <img src="{{ asset('assets/images/home/tile_swiggy.png') }}" alt="Swiggy" class="geni-int-box-img">
+            <img src="{{ asset('assets/images/home/tile_swiggy.png') }}" alt="Swiggy" class="geni-int-box-img" width="181" height="165" loading="lazy">
           </div>
 
           <!-- Zomato -->
           <div class="geni-int-box-card" title="Zomato">
-            <img src="{{ asset('assets/images/home/icon_zomato.png') }}" alt="Zomato" class="geni-int-box-img">
+            <img src="{{ asset('assets/images/home/icon_zomato.png') }}" alt="Zomato" class="geni-int-box-img" width="225" height="131" loading="lazy">
           </div>
 
           <!-- Uber Eats -->
@@ -3949,27 +3950,27 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="geni-int-platforms-row">
           <!-- PhonePe -->
           <div class="geni-int-box-card" title="PhonePe">
-            <img src="{{ asset('assets/images/home/tile_phonepe.png') }}" alt="PhonePe" class="geni-int-box-img">
+            <img src="{{ asset('assets/images/home/tile_phonepe.png') }}" alt="PhonePe" class="geni-int-box-img" width="643" height="476" loading="lazy">
           </div>
 
           <!-- Google Pay -->
           <div class="geni-int-box-card" title="Google Pay">
-            <img src="{{ asset('assets/images/home/tile_gpay.png') }}" alt="Google Pay" class="geni-int-box-img">
+            <img src="{{ asset('assets/images/home/tile_gpay.png') }}" alt="Google Pay" class="geni-int-box-img" width="508" height="206" loading="lazy">
           </div>
 
           <!-- Paytm -->
           <div class="geni-int-box-card" title="Paytm">
-            <img src="{{ asset('assets/images/home/tile_paytm.png') }}" alt="Paytm" class="geni-int-box-img">
+            <img src="{{ asset('assets/images/home/tile_paytm.png') }}" alt="Paytm" class="geni-int-box-img" width="512" height="170" loading="lazy">
           </div>
 
           <!-- Razorpay -->
           <div class="geni-int-box-card" title="Razorpay">
-            <img src="{{ asset('assets/images/home/tile_razorpay.png') }}" alt="Razorpay" class="geni-int-box-img">
+            <img src="{{ asset('assets/images/home/tile_razorpay.png') }}" alt="Razorpay" class="geni-int-box-img" width="256" height="63" loading="lazy">
           </div>
 
           <!-- UPI -->
           <div class="geni-int-box-card" title="UPI">
-            <img src="{{ asset('assets/images/home/tile_upi.png') }}" alt="UPI" class="geni-int-box-img">
+            <img src="{{ asset('assets/images/home/tile_upi.png') }}" alt="UPI" class="geni-int-box-img" width="508" height="185" loading="lazy">
           </div>
 
           <!-- Stripe -->
@@ -4005,7 +4006,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="geni-int-platforms-row">
           <!-- WhatsApp Business -->
           <div class="geni-int-box-card" style="padding: 10px 18px; gap: 9px;" title="WhatsApp Business">
-            <img src="{{ asset('assets/images/home/tile_whatsapp.png') }}" alt="WhatsApp Business" class="geni-int-box-img" style="max-height: 42px;">
+            <img src="{{ asset('assets/images/home/tile_whatsapp.png') }}" alt="WhatsApp Business" class="geni-int-box-img" style="max-height: 42px;" width="554" height="554" loading="lazy">
             <span style="font-family:'Glacial Indifference',sans-serif; font-weight:700; font-size:13.5px; color:#27130D; white-space:nowrap;">WhatsApp Business</span>
           </div>
 
@@ -4046,7 +4047,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="geni-how-card">
           <!-- Replaceable Step 1 Image Container (1:1 uncut) -->
           <div class="geni-how-img-box">
-            <img src="{{ asset('assets/images/home/how-step-1.png') }}" alt="STEP 01 – SCAN THE QR CODE" class="geni-how-step-img">
+            <img src="{{ asset('assets/images/home/how-step-1.webp') }}" alt="STEP 01 – SCAN THE QR CODE" class="geni-how-step-img" width="1254" height="1254" loading="lazy">
           </div>
           <!-- Step 1 Content Area -->
           <div class="geni-how-content">
@@ -4077,7 +4078,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="geni-how-card">
           <!-- Replaceable Step 2 Image Container (1:1 uncut) -->
           <div class="geni-how-img-box">
-            <img src="{{ asset('assets/images/home/how-step-2.png') }}" alt="STEP 02 – EXPLORE THE DIGITAL MENU" class="geni-how-step-img">
+            <img src="{{ asset('assets/images/home/how-step-2.webp') }}" alt="STEP 02 – EXPLORE THE DIGITAL MENU" class="geni-how-step-img" width="1254" height="1254" loading="lazy">
           </div>
           <!-- Step 2 Content Area -->
           <div class="geni-how-content">
@@ -4108,7 +4109,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="geni-how-card">
           <!-- Replaceable Step 3 Image Container (1:1 uncut) -->
           <div class="geni-how-img-box">
-            <img src="{{ asset('assets/images/home/how-step-3.png') }}" alt="STEP 03 – DISCOVER YOUR FAVOURITE DISHES" class="geni-how-step-img">
+            <img src="{{ asset('assets/images/home/how-step-3.webp') }}" alt="STEP 03 – DISCOVER YOUR FAVOURITE DISHES" class="geni-how-step-img" width="1254" height="1254" loading="lazy">
           </div>
           <!-- Step 3 Content Area -->
           <div class="geni-how-content">
@@ -4405,7 +4406,7 @@ document.addEventListener('DOMContentLoaded', function () {
                      muted
                      loop
                      playsinline
-                     preload="auto"
+                     preload="none"
                      poster="{{ $card['image'] }}"
                      disablepictureinpicture
                      onerror="this.style.display='none';">

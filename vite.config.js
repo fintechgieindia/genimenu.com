@@ -8,6 +8,7 @@ export default defineConfig({
             input: [
                 "resources/css/app.css",
                 "resources/js/app.js", // your normal livewire/ui stuff
+                "resources/js/frontend.js", // lightweight public/marketing entry
                 "resources/js/pos-app.js", // POS entry
                 "resources/css/geni-animation.css",
                 "resources/js/animations/scroll-controller.js",

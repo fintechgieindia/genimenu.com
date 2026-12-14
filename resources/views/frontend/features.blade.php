@@ -282,7 +282,7 @@ p, li, .section-subtitle, .ft-hero-description, .ft-card-desc,
   position: relative;
   background-color: #27130D !important;
   background-image: linear-gradient(90deg, #27130D 0%, rgba(39, 19, 13, 0.96) 38%, rgba(39, 19, 13, 0.60) 50%, rgba(39, 19, 13, 0.15) 62%, transparent 75%),
-                    url('{{ asset("assets/images/home/features back2.png") }}') !important;
+                    url('{{ asset("assets/images/home/features back2.webp") }}') !important;
   background-size: cover !important;
   background-position: right center !important;
   background-repeat: no-repeat !important;
@@ -851,7 +851,7 @@ p, li, .section-subtitle, .ft-hero-description, .ft-card-desc,
    ========================================================================== */
 .ft-final-cta-section {
   position: relative;
-  background: #200D06 url('{{ asset("assets/images/home/features cta.png") }}') center center / cover no-repeat !important;
+  background: #200D06 url('{{ asset("assets/images/home/features cta.webp") }}') center center / cover no-repeat !important;
   padding: 100px 0 105px 0;
   min-height: 400px;
   display: flex;
@@ -923,7 +923,7 @@ p, li, .section-subtitle, .ft-hero-description, .ft-card-desc,
     min-height: auto;
     max-height: none;
     background-image: linear-gradient(90deg, rgba(39, 19, 13, 0.96) 0%, rgba(39, 19, 13, 0.90) 58%, rgba(39, 19, 13, 0.50) 100%),
-                      url('{{ asset("assets/images/home/features back.png") }}') !important;
+                      url('{{ asset("assets/images/home/features back.webp") }}') !important;
   }
   .ft-hero-container {
     padding: 0 24px;
@@ -1242,12 +1242,12 @@ p, li, .section-subtitle, .ft-hero-description, .ft-card-desc,
                 {{-- Left Side: Order & Customer Experience Visuals Split (features 1.png & features 2.png) --}}
                 <div class="ft-visuals-stack">
                     <div class="ft-device-mockup">
-                        <img src="{{ asset('assets/images/home/features 1.png') }}" 
+                        <img src="{{ asset('assets/images/home/features 1.webp') }}" 
                              alt="Geni Menu Customer Ordering Experience - Online Ordering, Digital Menu, Waiter Request & Table Reservation" 
                              loading="lazy">
                     </div>
                     <div class="ft-device-mockup">
-                        <img src="{{ asset('assets/images/home/features 2.png') }}" 
+                        <img src="{{ asset('assets/images/home/features 2.webp') }}" 
                              alt="Geni Menu Order Fulfilment & Self-Service - Delivery Management, Order Board, CDS & Kiosk" 
                              loading="lazy">
                     </div>
@@ -1403,7 +1403,7 @@ p, li, .section-subtitle, .ft-hero-description, .ft-card-desc,
 
                 {{-- Right: Visual Illustration (features 3.png) --}}
                 <div class="ft-inventory-visual">
-                    <img src="{{ asset('assets/images/home/features 3.png') }}" 
+                    <img src="{{ asset('assets/images/home/features 3.webp') }}" 
                          alt="Geni Menu Inventory Management & Stock Control System" 
                          loading="lazy">
                 </div>
@@ -1467,7 +1467,7 @@ p, li, .section-subtitle, .ft-hero-description, .ft-card-desc,
 
                 {{-- Right: Dashboard Mockup (features 4.png) --}}
                 <div class="ft-business-visual">
-                    <img src="{{ asset('assets/images/home/features 4.png') }}" 
+                    <img src="{{ asset('assets/images/home/features 4.webp') }}" 
                          alt="Geni Menu Sales Report, Revenue Analytics & Expense Dashboard" 
                          loading="lazy">
                 </div>

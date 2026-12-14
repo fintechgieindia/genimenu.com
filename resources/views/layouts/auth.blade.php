@@ -83,7 +83,7 @@
             </div>
         @else
             <div
-                class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900 bg-cover bg-center relative" style="background-image: url('{{ request()->routeIs('password.*') ? asset('assets/images/forget password.png') : asset('assets/images/login2.png') }}');">
+                class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900 bg-cover bg-center relative" style="background-image: url('{{ request()->routeIs('password.*') ? asset('assets/images/forget password.webp') : asset('assets/images/login2.webp') }}');">
 
                 {{ $slot }}
 

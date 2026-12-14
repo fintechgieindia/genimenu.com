@@ -48,7 +48,7 @@
   .login-visual-bg {
     position: absolute;
     inset: 0;
-    background-image: url('{{ asset('assets/images/home/login.png') }}');
+    background-image: url('{{ asset('assets/images/home/login.webp') }}');
     background-size: cover;
     background-position: center;
     transform: scale(1.02);

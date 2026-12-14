@@ -31,14 +31,14 @@
           <div class="exp-photo-stage" id="exp-photo-stage">
           <!-- Step 01A-B: Outside Restaurant (Doors Closed -> Doors Open) -->
           <div class="exp-photo-layer is-active" data-photo-key="0a">
-            <img src="{{ asset('assets/images/experience/frontview1.png') }}" alt="Restaurant front exterior">
+            <img src="{{ asset('assets/images/experience/frontview1.webp') }}" alt="Restaurant front exterior">
           </div>
           <div class="exp-photo-layer" data-photo-key="0b">
             <img src="{{ asset('assets/images/experience/' . rawurlencode('door open.png')) }}" alt="Restaurant doors swinging open">
           </div>
           <!-- Step 01C: Stepping Inside Through Open Entrance -->
           <div class="exp-photo-layer" data-photo-key="0c">
-            <img src="{{ asset('assets/images/experience/inside.png') }}" alt="Customer stepping inside restaurant entrance">
+            <img src="{{ asset('assets/images/experience/inside.webp') }}" alt="Customer stepping inside restaurant entrance">
           </div>
           <!-- Step 01D: Looking Around Dining Room for Open Table -->
           <div class="exp-photo-layer" data-photo-key="0d">
@@ -46,7 +46,7 @@
           </div>
           <!-- Step 01E-F: Open Table -> Chair Pulled Out -->
           <div class="exp-photo-layer" data-photo-key="0e">
-            <img src="{{ asset('assets/images/experience/table.png') }}" alt="Dining table ready for guest">
+            <img src="{{ asset('assets/images/experience/table.webp') }}" alt="Dining table ready for guest">
           </div>
           <div class="exp-photo-layer" data-photo-key="0f">
             <img src="{{ asset('assets/images/experience/' . rawurlencode('chair move.png')) }}" alt="Dining chair pulled out at table">
@@ -71,7 +71,7 @@
           </div>
           <!-- Step 05: Kitchen KOT Flow (KOT Arrives -> Chef Checks KOT -> Preparing Badam Milk) -->
           <div class="exp-photo-layer" data-photo-key="4a">
-            <img src="{{ asset('assets/images/experience/kot.png') }}" alt="All Kitchen KOT screen showing KOT #143 Badam Milk in kitchen">
+            <img src="{{ asset('assets/images/experience/kot.webp') }}" alt="All Kitchen KOT screen showing KOT #143 Badam Milk in kitchen">
           </div>
           <div class="exp-photo-layer" data-photo-key="4b">
             <img src="{{ asset('assets/images/experience/' . rawurlencode('kot see.png')) }}" alt="Chef inspecting KOT #143 on All Kitchen KOT display">
@@ -101,7 +101,7 @@
           <div class="exp-actors-layer" id="exp-actors-layer">
             <!-- Close-up QR Scanning Cutout (Step 02B) -->
             <div class="exp-actor-wrap exp-actor-scanning" id="exp-actor-scanning">
-              <img src="{{ asset('assets/images/experience/scanning.png') }}" alt="Smartphone scanning QR stand">
+              <img src="{{ asset('assets/images/experience/scanning.webp') }}" alt="Smartphone scanning QR stand">
             </div>
           </div>
 
@@ -112,11 +112,11 @@
               <span id="exp-real-phone-label">BROWSING GENI MENU</span>
             </div>
             <div class="exp-real-phone-tilt" id="exp-real-phone-tilt">
-              <img src="{{ asset('assets/images/experience/phone-cutout-1.png') }}" alt="Geni Menu home categories" class="exp-rphone-img is-active" data-rphone="2a">
-              <img src="{{ asset('assets/images/experience/phone-cutout-2.png') }}" alt="Scrolling Geni Menu hot beverages" class="exp-rphone-img" data-rphone="2b">
-              <img src="{{ asset('assets/images/experience/phone-cutout-3.png') }}" alt="Selecting Hot Chocolate and adding to cart" class="exp-rphone-img" data-rphone="3a">
-              <img src="{{ asset('assets/images/experience/phone-cutout-4.png') }}" alt="Reviewing order summary and tapping Place Order" class="exp-rphone-img" data-rphone="3b">
-              <img src="{{ asset('assets/images/experience/phone-cutout-5.png') }}" alt="Order Placed confirmation screen" class="exp-rphone-img" data-rphone="3c">
+              <img src="{{ asset('assets/images/experience/phone-cutout-1.webp') }}" alt="Geni Menu home categories" class="exp-rphone-img is-active" data-rphone="2a">
+              <img src="{{ asset('assets/images/experience/phone-cutout-2.webp') }}" alt="Scrolling Geni Menu hot beverages" class="exp-rphone-img" data-rphone="2b">
+              <img src="{{ asset('assets/images/experience/phone-cutout-3.webp') }}" alt="Selecting Hot Chocolate and adding to cart" class="exp-rphone-img" data-rphone="3a">
+              <img src="{{ asset('assets/images/experience/phone-cutout-4.webp') }}" alt="Reviewing order summary and tapping Place Order" class="exp-rphone-img" data-rphone="3b">
+              <img src="{{ asset('assets/images/experience/phone-cutout-5.webp') }}" alt="Order Placed confirmation screen" class="exp-rphone-img" data-rphone="3c">
             </div>
           </div>
 
@@ -176,7 +176,7 @@
         <!-- Step 03: Floating Gourmet Menu Highlights (Synced with Real Phone Menu) -->
         <div class="exp-stage-cards-overlay" id="exp-menu-cards-overlay">
           <div class="exp-mini-food-card card-1">
-            <img src="{{ asset('assets/images/paneer-tikka-sizzler.jpg') }}" alt="Badam Milk">
+            <img src="{{ asset('assets/images/paneer-tikka-sizzler.webp') }}" alt="Badam Milk">
             <div>
               <span class="offer-tag">HOT BEVERAGE</span>
               <strong>Badam Milk</strong>
@@ -185,7 +185,7 @@
             </div>
           </div>
           <div class="exp-mini-food-card card-2">
-            <img src="{{ asset('assets/images/cinnamon-swirl-latte.jpg') }}" alt="Hot Chocolate">
+            <img src="{{ asset('assets/images/cinnamon-swirl-latte.webp') }}" alt="Hot Chocolate">
             <div>
               <span class="offer-tag">POPULAR PICK</span>
               <strong>Hot Chocolate</strong>
@@ -274,7 +274,7 @@
         </div>
         <div class="exp-pos-sync-toast" id="exp-pos-sync-toast">
           <div class="exp-pay-check-ring" id="exp-pay-check-ring">
-            <img src="{{ asset('assets/images/experience/phone-cutout-5.png') }}" alt="Geni Pay Confirmation">
+            <img src="{{ asset('assets/images/experience/phone-cutout-5.webp') }}" alt="Geni Pay Confirmation">
             <span class="exp-pay-ripple"></span>
           </div>
           <div>
@@ -309,7 +309,7 @@
                 </div>
                 <div class="exp-pmenu-scroll" id="exp-pmenu-list">
                   <div class="exp-pmenu-card" data-cat="specials">
-                    <img src="{{ asset('assets/images/paneer-tikka-sizzler.jpg') }}" alt="Paneer Tikka Sizzler">
+                    <img src="{{ asset('assets/images/paneer-tikka-sizzler.webp') }}" alt="Paneer Tikka Sizzler">
                     <div><strong>Paneer Sizzler</strong><small>Chef Special</small><span>&#8377;340</span></div>
                     <button type="button" class="exp-add-dish-btn" data-name="Paneer Sizzler" data-price="340">+ Add</button>
                   </div>
@@ -319,7 +319,7 @@
                     <button type="button" class="exp-add-dish-btn" data-name="Ghee Roast Dosa" data-price="180">+ Add</button>
                   </div>
                   <div class="exp-pmenu-card" data-cat="drinks">
-                    <img src="{{ asset('assets/images/cinnamon-swirl-latte.jpg') }}" alt="Cinnamon Latte">
+                    <img src="{{ asset('assets/images/cinnamon-swirl-latte.webp') }}" alt="Cinnamon Latte">
                     <div><strong>Cinnamon Latte</strong><small>20% Combo</small><span>&#8377;210</span></div>
                     <button type="button" class="exp-add-dish-btn" data-name="Cinnamon Latte" data-price="210">+ Add</button>
                   </div>

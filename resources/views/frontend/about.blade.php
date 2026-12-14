@@ -265,7 +265,7 @@
     radial-gradient(circle at 85% 30%, rgba(197, 139, 80, 0.22) 0%, transparent 48%),
     radial-gradient(circle at 18% 45%, rgba(96, 58, 40, 0.35) 0%, transparent 55%),
     linear-gradient(90deg, #27130D 0%, rgba(50, 24, 15, 0.92) 42%, rgba(39, 19, 13, 0.45) 75%, rgba(34, 16, 8, 0.30) 100%),
-    url('{{ asset("assets/images/home/abouthero.png") }}') !important;
+    url('{{ asset("assets/images/home/abouthero.webp") }}') !important;
   background-position: center right !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -953,7 +953,7 @@
 .about-final-cta-section {
   position: relative;
   background-color: #27130D !important;
-  background-image: linear-gradient(180deg, rgba(39, 19, 13, 0.65) 0%, rgba(39, 19, 13, 0.78) 100%), url('{{ asset("assets/images/home/about cta.png") }}') !important;
+  background-image: linear-gradient(180deg, rgba(39, 19, 13, 0.65) 0%, rgba(39, 19, 13, 0.78) 100%), url('{{ asset("assets/images/home/about cta.webp") }}') !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -1330,7 +1330,7 @@
         
         <!-- Left: Fine Dining Restaurant Photography -->
         <div class="about-who-photo-wrap">
-          <img src="{{ asset('assets/images/home/aboutheroma.png') }}"
+          <img src="{{ asset('assets/images/home/aboutheroma.webp') }}"
                alt="About Geni Menu - Who We Are"
                loading="lazy">
         </div>
@@ -1909,7 +1909,7 @@
 
         <!-- Right Column: Visual -->
         <div class="about-commitment-visual-wrap">
-          <img src="{{ asset('assets/images/home/abouthow.png') }}"
+          <img src="{{ asset('assets/images/home/abouthow.webp') }}"
                alt="Built for What's Next - Geni Menu"
                class="about-rocket-img"
                loading="lazy">

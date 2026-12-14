@@ -48,7 +48,7 @@
   .forget-visual-bg {
     position: absolute;
     inset: 0;
-    background-image: url('{{ asset('assets/images/home/forget.png') }}');
+    background-image: url('{{ asset('assets/images/home/forget.webp') }}');
     background-size: cover;
     background-position: center;
     transform: scale(1.02);

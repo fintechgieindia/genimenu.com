@@ -249,7 +249,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
    ========================================================================== */
 .hw-hero-section {
   position: relative;
-  background: #200D06 url('{{ asset("assets/images/home/hardwarehero.png") }}') center right / cover no-repeat !important;
+  background: #200D06 url('{{ asset("assets/images/home/hardwarehero.webp") }}') center right / cover no-repeat !important;
   color: var(--hw-text-light);
   padding: 42px 0 48px 0;
   overflow: hidden;
@@ -987,7 +987,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
    ========================================================================== */
 .hw-cta-section {
   position: relative;
-  background: #200D06 url('{{ asset("assets/images/home/hardwarecta.png") }}') center center / cover no-repeat !important;
+  background: #200D06 url('{{ asset("assets/images/home/hardwarecta.webp") }}') center center / cover no-repeat !important;
   color: #FFFFFF;
   padding: 100px 0 105px 0;
   min-height: 400px;
@@ -1371,7 +1371,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 1: Laptop --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/laptop.png') }}" alt="Geni Menu Business Laptop">
+                        <img src="{{ asset('assets/images/home/laptop.webp') }}" alt="Geni Menu Business Laptop">
                     </div>
                     <h3 class="hw-card-title">Laptop</h3>
                     <p class="hw-card-desc">
@@ -1382,7 +1382,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 2: Self-Service Kiosk --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/self service kiosk.png') }}" alt="Self-Service Ordering Kiosk">
+                        <img src="{{ asset('assets/images/home/self service kiosk.webp') }}" alt="Self-Service Ordering Kiosk">
                     </div>
                     <h3 class="hw-card-title">Self-Service Kiosk</h3>
                     <p class="hw-card-desc">
@@ -1393,7 +1393,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 3: Touchscreen POS --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/touchscreenpos.png') }}" alt="Touchscreen POS Terminal">
+                        <img src="{{ asset('assets/images/home/touchscreenpos.webp') }}" alt="Touchscreen POS Terminal">
                     </div>
                     <h3 class="hw-card-title">Touchscreen POS</h3>
                     <p class="hw-card-desc">
@@ -1404,7 +1404,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 4: Tablet --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/tablet.png') }}" alt="Tablet Menu & POS">
+                        <img src="{{ asset('assets/images/home/tablet.webp') }}" alt="Tablet Menu & POS">
                     </div>
                     <h3 class="hw-card-title">Tablet</h3>
                     <p class="hw-card-desc">
@@ -1415,7 +1415,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 5: Card Payment Terminal --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/payemtcardterminal.png') }}" alt="Card Payment Terminal">
+                        <img src="{{ asset('assets/images/home/payemtcardterminal.webp') }}" alt="Card Payment Terminal">
                     </div>
                     <h3 class="hw-card-title">Card Payment Terminal</h3>
                     <p class="hw-card-desc">
@@ -1426,7 +1426,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 6: Receipt Printer --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/receipt printer.png') }}" alt="Thermal Receipt Printer">
+                        <img src="{{ asset('assets/images/home/receipt printer.webp') }}" alt="Thermal Receipt Printer">
                     </div>
                     <h3 class="hw-card-title">Receipt Printer</h3>
                     <p class="hw-card-desc">
@@ -1437,7 +1437,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 7: Cash Drawer --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/cashdrawer.png') }}" alt="Secure Cash Drawer">
+                        <img src="{{ asset('assets/images/home/cashdrawer.webp') }}" alt="Secure Cash Drawer">
                     </div>
                     <h3 class="hw-card-title">Cash Drawer</h3>
                     <p class="hw-card-desc">
@@ -1448,7 +1448,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 8: KOT Printer --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/kot printer.png') }}" alt="Kitchen Order Ticket KOT Printer">
+                        <img src="{{ asset('assets/images/home/kot printer.webp') }}" alt="Kitchen Order Ticket KOT Printer">
                     </div>
                     <h3 class="hw-card-title">KOT Printer</h3>
                     <p class="hw-card-desc">
@@ -1459,7 +1459,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
                 {{-- Card 9: Customer Display Board --}}
                 <div class="hw-product-card">
                     <div class="hw-card-img-wrap">
-                        <img src="{{ asset('assets/images/home/customerdisplay.png') }}" alt="Customer Display Board">
+                        <img src="{{ asset('assets/images/home/customerdisplay.webp') }}" alt="Customer Display Board">
                     </div>
                     <h3 class="hw-card-title">Customer Display Board</h3>
                     <p class="hw-card-desc">
@@ -1477,7 +1477,7 @@ p, li, .hw-hero-desc, .hw-sec-desc, .hw-card-desc,
         <div class="hw-setup-grid">
             {{-- Left Side: Realistic Technician Photo --}}
             <div class="hw-setup-visual-col">
-                <img src="{{ asset('assets/images/home/hrdwaresetup.png') }}"
+                <img src="{{ asset('assets/images/home/hrdwaresetup.webp') }}"
                      alt="Professional Hardware Setup and Installation by Geni Menu Team">
                 <div class="hw-setup-visual-overlay"></div>
             </div>

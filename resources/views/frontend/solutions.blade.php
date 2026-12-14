@@ -825,7 +825,7 @@ p, li, .sol-hero-desc, .sol-sec-desc, .sol-card-desc,
 .sol-cta-sec {
   padding: 100px 0 105px;
   min-height: 400px;
-  background: #200D06 url('{{ asset("assets/images/home/solutioncta.png") }}') center center / cover no-repeat !important;
+  background: #200D06 url('{{ asset("assets/images/home/solutioncta.webp") }}') center center / cover no-repeat !important;
   color: #FFFFFF;
   text-align: center;
   position: relative;
@@ -1400,7 +1400,7 @@ p, li, .sol-hero-desc, .sol-sec-desc, .sol-card-desc,
                             <span class="sol-mockup-dot"></span>
                             <span class="sol-mockup-title">Geni Menu POS • Live Terminal</span>
                         </div>
-                        <img src="{{ asset('assets/images/geni-dashboard-hero.png') }}" alt="Geni Menu Restaurant POS Dashboard" class="sol-mockup-img">
+                        <img src="{{ asset('assets/images/geni-dashboard-hero.webp') }}" alt="Geni Menu Restaurant POS Dashboard" class="sol-mockup-img">
                     </div>
                 </div>
             </div>
