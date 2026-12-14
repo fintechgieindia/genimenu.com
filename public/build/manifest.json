@@ -1,0 +1,71 @@
+{
+  "_ScrollTrigger-CWHrmnoq.js": {
+    "file": "bundles/ScrollTrigger-CWHrmnoq.js",
+    "name": "ScrollTrigger"
+  },
+  "_index-NIGUFBhG.js": {
+    "file": "bundles/index-NIGUFBhG.js",
+    "name": "index"
+  },
+  "resources/css/app.css": {
+    "file": "bundles/app-DJlTyC6U.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/dining-experience.css": {
+    "file": "bundles/dining-experience-hg7wGXbg.css",
+    "src": "resources/css/dining-experience.css",
+    "isEntry": true
+  },
+  "resources/css/geni-animation.css": {
+    "file": "bundles/geni-animation-BKqvdl8P.css",
+    "src": "resources/css/geni-animation.css",
+    "isEntry": true
+  },
+  "resources/js/animations/dining-experience.js": {
+    "file": "bundles/dining-experience-CPLOAZ4y.js",
+    "name": "dining-experience",
+    "src": "resources/js/animations/dining-experience.js",
+    "isEntry": true,
+    "imports": [
+      "_ScrollTrigger-CWHrmnoq.js"
+    ]
+  },
+  "resources/js/animations/scroll-controller.js": {
+    "file": "bundles/scroll-controller-jEhPijhb.js",
+    "name": "scroll-controller",
+    "src": "resources/js/animations/scroll-controller.js",
+    "isEntry": true,
+    "imports": [
+      "_ScrollTrigger-CWHrmnoq.js"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "bundles/app-RUHo3EY1.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "resources/js/frontend.js",
+      "_index-NIGUFBhG.js"
+    ]
+  },
+  "resources/js/frontend.js": {
+    "file": "bundles/frontend-B7OvUs4L.js",
+    "name": "frontend",
+    "src": "resources/js/frontend.js",
+    "isEntry": true,
+    "imports": [
+      "_index-NIGUFBhG.js"
+    ]
+  },
+  "resources/js/pos-app.js": {
+    "file": "bundles/pos-app-DlizXc1k.js",
+    "name": "pos-app",
+    "src": "resources/js/pos-app.js",
+    "isEntry": true,
+    "imports": [
+      "_index-NIGUFBhG.js"
+    ]
+  }
+}
